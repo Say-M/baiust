@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./script.js" defer></script>
+    <script src="./advance.js" defer></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        height: 100vh;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      ul {
+        margin-bottom: 24px;
+      }
+      li {
+        margin-bottom: 10px;
+        font-size: 32px;
+      }
+      .input-container {
+        display: flex;
+        gap: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        font-size: 32px;
+      }
+      button {
+        padding: 10px;
+        font-size: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <ul></ul>
+      <div class="input-container">
+        <label onclick="(()=> {alert('hello')})()">fsdfsf</label>
+        <input type="text" />
+        <button>Add</button>
+      </div>
+    </div>
+  </body>
+</html>
