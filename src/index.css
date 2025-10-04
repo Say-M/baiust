@@ -1,0 +1,150 @@
+/* Global resets */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: #0f172a; /* slate-900 */
+  color: #e2e8f0; /* slate-200 */
+}
+
+/* Todo component styles */
+.todo-wrapper {
+  max-width: 560px;
+  margin: 64px auto;
+  padding: 24px;
+  background: #111827; /* gray-900 */
+  border: 1px solid #1f2937; /* gray-800 */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.todo-wrapper input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #334155; /* slate-700 */
+  background: #0b1220; /* deep slate */
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* Arrange input and Add button on one row */
+.todo-wrapper > input[type="text"] {
+  display: inline-block;
+  width: calc(100% - 116px);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* Add button styles */
+.todo-wrapper > button {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 12px 16px;
+  min-width: 104px;
+  border: 1px solid #4f46e5; /* indigo-600 */
+  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  color: #f8fafc; /* slate-50 */
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: transform 80ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.todo-wrapper > button:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.todo-wrapper > button:active {
+  transform: translateY(1px);
+}
+
+.todo-wrapper > button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+.todo-wrapper input[type="text"]::placeholder {
+  color: #94a3b8; /* slate-400 */
+}
+
+.todo-wrapper input[type="text"]:focus {
+  border-color: #6366f1; /* indigo-500 */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.todo-wrapper ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.todo-wrapper li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #1f2937;
+  background: #0b1220;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Right-align delete button */
+.todo-wrapper li button {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #334155; /* slate-700 */
+  background: #111827; /* gray-900 */
+  color: #94a3b8; /* slate-400 */
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease,
+    transform 80ms ease, box-shadow 120ms ease;
+}
+
+.todo-wrapper li button:hover {
+  border-color: #ef4444; /* red-500 */
+  color: #ef4444;
+  background: #0b0f19;
+}
+
+.todo-wrapper li button:active {
+  transform: scale(0.98);
+}
+
+.todo-wrapper li button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
+}
+
+.todo-wrapper li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #22c55e; /* green-500 */
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+@media (max-width: 480px) {
+  .todo-wrapper {
+    margin: 24px 12px;
+    padding: 16px;
+  }
+}
