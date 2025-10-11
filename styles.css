@@ -1,0 +1,223 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.accordion {
+  width: 100%;
+  max-width: 700px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.accordion-header:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+  transform: translateX(5px);
+}
+
+.accordion-header::after {
+  content: "+";
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: white;
+  font-weight: 300;
+  transition: transform 0.3s ease;
+}
+
+.accordion-header.active::after {
+  content: "−";
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.accordion-header h1 {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  padding-right: 40px;
+}
+
+.accordion-body {
+  height: 0;
+  /* overflow: hidden; */
+  transition: height 0.3s ease, padding 0.3s ease;
+  background: #f8f9fa;
+}
+
+.accordion-body.active {
+  max-height: 500px;
+  padding: 25px;
+}
+
+.accordion-body p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Task Wrapper Styles */
+.task-wrapper {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.task-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 25px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.task-header input[type="text"] {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-header input[type="text"]:focus {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.task-header input[type="text"]::placeholder {
+  color: #999;
+}
+
+.task-header button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-header button:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.task-header button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-body {
+  padding: 20px 25px;
+  background: #f8f9fa;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.task-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.task-body::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+
+.task-body::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 4px;
+}
+
+.task-body::-webkit-scrollbar-thumb:hover {
+  background: #5568d3;
+}
+
+.task-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-body ul li {
+  padding: 16px 20px;
+  background: white;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  color: #333;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  border-left: 4px solid #667eea;
+}
+
+.task-body ul li:hover {
+  transform: translateX(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  background: #f8f9ff;
+}
+
+.task-body ul li:last-child {
+  margin-bottom: 0;
+}
+
+.task-body ul li::before {
+  content: "✓";
+  position: absolute;
+  left: -30px;
+  color: #667eea;
+  font-weight: bold;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.task-body ul li:hover::before {
+  left: -2px;
+  opacity: 0.3;
+}
